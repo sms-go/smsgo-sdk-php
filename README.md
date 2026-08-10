@@ -2,13 +2,14 @@
 
 [![Packagist](https://img.shields.io/packagist/v/orynlabs/smsgo.svg)](https://packagist.org/packages/orynlabs/smsgo)
 [![PHP](https://img.shields.io/packagist/php-v/orynlabs/smsgo.svg)](https://packagist.org/packages/orynlabs/smsgo)
+[![CI](https://github.com/sms-go/smsgo-sdk-php/actions/workflows/ci.yml/badge.svg)](https://github.com/sms-go/smsgo-sdk-php/actions/workflows/ci.yml)
 [![license](https://img.shields.io/packagist/l/orynlabs/smsgo.svg)](./LICENSE)
 
-SDK oficial **PHP** para a [SMSGo](https://smsgo.com.br) — a API de SMS simples para o Brasil. Envie **OTP/2FA, alertas transacionais e campanhas** com poucas linhas de código.
+> SDK oficial **PHP** para a [SMSGo](https://smsgo.com.br) — a API de SMS simples para o Brasil. Envie **OTP/2FA, alertas transacionais e campanhas** com poucas linhas de código.
 
 - ⚡ **Integra em minutos** — autenticação cuidada pra você (sem ritual de token manual).
 - 💸 **Sem mensalidade** — créditos pré-pagos que não expiram, preço em real.
-- 🇧🇷 **Brasil-first** — entrega para todas as operadoras, LGPD nativo.
+- 🇧🇷 **Brasil-first** — entrega otimizada para Vivo, Claro, TIM, Oi e demais operadoras.
 - 🟢 **Zero dependências** — só `ext-json` + `ext-curl`. Tipado com DTOs `readonly`.
 - 🎁 **R$ 10 grátis** ao criar a conta — dá pra testar sem cartão.
 
@@ -46,9 +47,9 @@ O construtor aceita opções:
 
 ```php
 $client = new Client(getenv('SMSGO_KEY'), [
-    'baseUrl'   => 'https://api.smsgo.com.br', // default; só mexa se a SMSGo orientar
-    'timeout'   => 30,                          // segundos
-    // 'transport' => $meuTransport,            // injeta um Http\Transport (testes)
+    'baseUrl' => 'https://api.smsgo.com.br', // default; só mexa se a SMSGo orientar
+    'timeout' => 30,                         // segundos
+    // 'transport' => $meuTransport,         // injeta um Http\Transport (testes)
 ]);
 ```
 
@@ -82,7 +83,7 @@ $client->sendBulk(
 $page = $client->list(page: 1);         // Paginated<SendListItem> — { meta, data }
 $one  = $client->get('a1b2c3-...');     // SendDetail + summary { total, delivered, failed, inProgress, done }
 
-// Acompanhar um envio grande sem baixar tudo — números por bucket, paginado:
+// Números por bucket, paginado — útil para envios grandes:
 $failed = $client->getNumbers('a1b2c3-...', status: 'failed', page: 1);
 ```
 
@@ -93,7 +94,7 @@ Use a **chave de teste** (prefixo `test_`, no painel → Minha conta → API) co
 ```php
 $sandbox = new Client(getenv('SMSGO_TEST_KEY'));
 $r = $sandbox->send(phone: '+5511999990000', message: 'Teste');
-$r->test; // true
+echo $r->test; // true
 
 $sandbox->resolveMode(); // "test"  (ou $sandbox->mode() após a 1ª chamada)
 ```
@@ -116,7 +117,7 @@ $plans = $client->billing->plans(); // list<Plan> — pacotes por faixa
 $cards = $client->billing->cards(); // list<Card> — 4 últimos dígitos
 
 $receipt = $client->billing->purchase(quantity: 5000 /*, planId:, cardId:, coupon: */);
-$receipt->status; // 'succeeded' já creditou o saldo | 'processing' confirma via webhook
+echo $receipt->status; // 'succeeded' já creditou o saldo | 'processing' confirma via webhook
 
 $invoices = $client->billing->invoices(page: 1);
 ```
@@ -143,7 +144,7 @@ $cfg = $client->getAutoRecharge();
 ```php
 // Define a URL que recebe `sms.status` (DLR) e `sms.reply` (resposta). Guarde o secret.
 $cfg = $client->setWebhook(url: 'https://seuapp.com/webhooks/smsgo');
-$cfg->url; $cfg->secret;
+echo $cfg->url, $cfg->secret;
 
 $client->setWebhook(rotateSecret: true); // gira o segredo
 $client->setWebhook(url: '');            // desativa
@@ -205,29 +206,30 @@ try {
 
 Em falhas de validação (422), `$e->errors` traz o detalhe por campo (`list<array{field, message}>`). Falhas de rede/transporte viram `SMSGoError` com `status = 0` e `code = 'network_error'`.
 
-| `code`                     | HTTP | Significado                          |
-| -------------------------- | ---- | ------------------------------------ |
-| `validation_error`         | 422  | Dados do request inválidos           |
-| `unauthorized`             | 401  | Chave/token inválido                 |
-| `insufficient_balance`     | 402  | Saldo insuficiente                   |
-| `provider_out_of_stock`    | 409  | Estoque do provedor indisponível     |
-| `rate_limited`             | 429  | Limite de requisições atingido       |
-| `card_declined`            | 402  | Cartão recusado na compra            |
-| `authentication_required`  | 402  | Cartão exige autenticação (SCA)      |
-| `card_required`            | 400  | Nenhum cartão apto à cobrança        |
-| `payment_unavailable`      | 503  | Gateway de pagamento indisponível    |
-| `network_error`            | 0    | Falha de rede/transporte (cliente)   |
+| `code`                    | HTTP | Significado                        |
+| ------------------------- | ---- | ---------------------------------- |
+| `bad_request`             | 400  | Requisição malformada              |
+| `unauthorized`            | 401  | Chave/token inválido               |
+| `insufficient_balance`    | 402  | Saldo insuficiente                 |
+| `provider_out_of_stock`   | 409  | Estoque do provedor indisponível   |
+| `validation_error`        | 422  | Dados do request inválidos         |
+| `rate_limited`            | 429  | Limite de requisições atingido     |
+| `card_declined`           | 402  | Cartão recusado na compra          |
+| `authentication_required` | 402  | Cartão exige autenticação (SCA)    |
+| `card_required`           | 400  | Nenhum cartão apto à cobrança      |
+| `payment_unavailable`     | 503  | Gateway de pagamento indisponível  |
+| `network_error`           | 0    | Falha de rede/transporte (cliente) |
 
 ## Referência da API
 
 ### `new Client(string $apiKey, array $options = [])`
 
-| Opção       | Tipo                        | Default                    | Descrição                          |
-| ----------- | --------------------------- | -------------------------- | ---------------------------------- |
-| `apiKey`    | `string`                    | —                          | **Obrigatório.** Sua SMSGo-key (aceita `test_…`). |
-| `baseUrl`   | `string`                    | `https://api.smsgo.com.br` | Não precisa mexer; só se a SMSGo orientar. |
-| `timeout`   | `int`                       | `30`                       | Timeout total, em segundos.        |
-| `transport` | `Http\Transport`            | `Http\CurlTransport`       | Injete um transporte (ex.: testes). |
+| Opção       | Tipo             | Default                    | Descrição                           |
+| ----------- | ---------------- | -------------------------- | ----------------------------------- |
+| `apiKey`    | `string`         | —                          | **Obrigatório.** Sua SMSGo-key.     |
+| `baseUrl`   | `string`         | `https://api.smsgo.com.br` | Só altere se a SMSGo orientar.      |
+| `timeout`   | `int`            | `30`                       | Timeout total, em segundos.         |
+| `transport` | `Http\Transport` | `Http\CurlTransport`       | Injete um transporte (ex.: testes). |
 
 ### Métodos
 
@@ -274,16 +276,14 @@ Na pasta [`examples/`](./examples):
 
 ```bash
 composer install
+SMSGO_KEY=suachave php examples/send.php
 SMSGO_KEY=suachave php examples/otp.php +5511999990000
+SMSGO_KEY=suachave php examples/status.php
+SMSGO_KEY=suachave php examples/balance.php
+SMSGO_KEY=suachave php examples/buy-credits.php
+SMSGO_KEY=suachave php examples/configure-webhook.php
+SMSGO_WEBHOOK_SECRET=whsec_... php examples/receive-dlr-webhook.php
 ```
-
-- [`send.php`](./examples/send.php) — envio simples
-- [`otp.php`](./examples/otp.php) — código OTP/2FA
-- [`status.php`](./examples/status.php) — envio em massa + consulta de status
-- [`balance.php`](./examples/balance.php) — saldo + catálogo de tipos de SMS
-- [`buy-credits.php`](./examples/buy-credits.php) — compra off-session + recarga automática
-- [`configure-webhook.php`](./examples/configure-webhook.php) — configura o webhook de saída
-- [`receive-dlr-webhook.php`](./examples/receive-dlr-webhook.php) — recebe callbacks de entrega (DLR) e valida a assinatura
 
 ## Desenvolvimento
 
