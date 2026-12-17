@@ -82,7 +82,7 @@ final class Billing
      * ⚠️ Idempotência: cada chamada gera uma cobrança nova. Em timeout, consulte
      * `invoices()` antes de repetir — não faça retry cego.
      *
-     * @param int|null $quantity Quantidade de créditos (250–1.000.000). Ignorado se `planId` for enviado.
+     * @param int|null $quantity Quantidade de créditos (500–1.000.000). Ignorado se `planId` for enviado.
      * @param string|null $planId UUID de um pacote (tier). Tem prioridade sobre `quantity`.
      * @param string|null $cardId UUID do cartão salvo (usa o padrão se omitido).
      * @param string|null $coupon Código de cupom.

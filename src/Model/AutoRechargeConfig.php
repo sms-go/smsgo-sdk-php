@@ -10,9 +10,9 @@ namespace Orynlabs\SMSGo\Model;
 final class AutoRechargeConfig
 {
     /**
-     * @param float $threshold Limiar de recarga (R$).
+     * @param float $threshold Limiar de recarga (em créditos).
      * @param int $planQuantity Créditos comprados a cada recarga.
-     * @param float $alertThreshold Limiar de alerta de saldo (R$).
+     * @param float $alertThreshold Limiar de alerta de saldo (em créditos).
      */
     public function __construct(
         public readonly bool $enabled,

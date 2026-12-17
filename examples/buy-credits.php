@@ -50,13 +50,13 @@ try {
     if ($cards !== []) {
         $cfg = $client->setAutoRecharge(
             enabled: true,
-            threshold: 5,
+            threshold: 500,
             planQuantity: 5000,
             cardId: $cards[0]->id,
             alertEnabled: true,
-            alertThreshold: 15,
+            alertThreshold: 1000,
         );
-        printf("Recarga automática: %s (limiar R$ %.2f)\n", $cfg->enabled ? 'ligada' : 'desligada', $cfg->threshold);
+        printf("Recarga automática: %s (limiar %s créditos)\n", $cfg->enabled ? 'ligada' : 'desligada', number_format($cfg->threshold, 0, ',', '.'));
     }
 } catch (SMSGoError $e) {
     fwrite(STDERR, sprintf("Erro %d/%s: %s\n", $e->status, $e->code, $e->getMessage()));

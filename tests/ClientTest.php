@@ -460,16 +460,16 @@ final class ClientTest extends TestCase
         $transport = new FakeTransport();
         $transport->pushJson(200, ['token' => 't', 'mode' => 'live']);
         $transport->pushJson(200, [
-            'balance' => 9.3,
-            'currency' => 'BRL',
+            'balance' => 1500,
+            'currency' => 'credits',
             'company' => ['name' => 'Acme', 'document' => null],
         ]);
 
         $client = $this->client($transport);
         $balance = $client->getBalance();
 
-        $this->assertSame(9.3, $balance->balance);
-        $this->assertSame('BRL', $balance->currency);
+        $this->assertSame(1500.0, $balance->balance);
+        $this->assertSame('credits', $balance->currency);
         $this->assertSame('Acme', $balance->company['name']);
         $this->assertNull($balance->company['document']);
     }
@@ -478,7 +478,7 @@ final class ClientTest extends TestCase
     {
         $transport = new FakeTransport();
         $transport->pushJson(200, ['token' => 't', 'mode' => 'live']);
-        $transport->pushJson(200, ['balance' => 1.0, 'currency' => 'BRL', 'company' => ['name' => 'x', 'document' => null]]);
+        $transport->pushJson(200, ['balance' => 1500, 'currency' => 'credits', 'company' => ['name' => 'x', 'document' => null]]);
 
         $client = $this->client($transport);
         $client->getBalance();

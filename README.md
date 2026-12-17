@@ -103,7 +103,7 @@ $sandbox->resolveMode(); // "test"  (ou $sandbox->mode() após a 1ª chamada)
 
 ```php
 $balance = $client->getBalance();  // Balance { balance, currency, company }
-echo $balance->balance;            // 9.3
+echo $balance->balance;            // 1500 (créditos; currency = 'credits', 1 crédito = 1 segmento de SMS)
 
 $types = $client->getSmsTypes();   // list<SmsTypeItem> { id, name, price, sale } — id vai em smsTypeId
 ```
@@ -129,11 +129,11 @@ $invoices = $client->billing->invoices(page: 1);
 ```php
 $client->setAutoRecharge(
     enabled: true,
-    threshold: 5,        // recarrega quando o saldo ≤ R$ 5
+    threshold: 500,      // recarrega quando o saldo ≤ 500 créditos
     planQuantity: 5000,  // créditos por recarga
     cardId: '<uuid>',    // obrigatório p/ ligar
     alertEnabled: true,
-    alertThreshold: 15,  // e-mail quando o saldo ≤ R$ 15
+    alertThreshold: 1000, // e-mail quando o saldo ≤ 1000 créditos
 );
 
 $cfg = $client->getAutoRecharge();

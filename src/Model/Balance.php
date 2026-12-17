@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Orynlabs\SMSGo\Model;
 
 /**
- * Saldo monetário (R$) + dados básicos da conta.
+ * Saldo em créditos (1 crédito = 1 segmento de SMS) + dados básicos da conta.
  */
 final class Balance
 {
     /**
-     * @param float $balance Saldo disponível em R$.
+     * @param float $balance Saldo disponível em créditos (1 crédito = 1 segmento de SMS).
+     * @param string $currency Unidade do saldo; sempre `credits`.
      * @param array{name: string, document: string|null} $company
      */
     public function __construct(
