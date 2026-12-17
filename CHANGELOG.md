@@ -4,6 +4,39 @@ Todas as mudanças relevantes deste pacote são documentadas aqui.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.6.0] - 2026-12-17
+
+### Adicionado
+
+- `Plan::$currency` e `PurchaseResult::$currency` (`?string`, `brl` ou `usd`): moeda
+  dos valores. Pacotes e compra são cobrados na moeda da conta, e contas em inglês
+  (en-US) compram em dólar. `null` em servidores anteriores a esse campo.
+
+### Documentação
+
+- Saldo, limiar de recarga automática e limiar de alerta são em **créditos** (1 crédito =
+  1 segmento de SMS), não em reais; `Balance::$currency` é sempre `credits`.
+  `SmsTypeItem` `price`/`sale` são referência legada em reais. Compra mínima avulsa:
+  500 créditos.
+- README com a oferta atual (10 SMS grátis).
+
+### Compatibilidade
+
+- Sem quebra: só propriedades novas com valor padrão. A versão pula de 0.4.0 para 0.6.0
+  para ficar alinhada nos quatro SDKs.
+
+## [0.4.0] - 2026-07-02
+
+### Adicionado
+
+- Verificação de frescor opcional (anti-replay) no webhook: `Webhook::verifySignature()`
+  ganhou o parâmetro `?int $toleranceSeconds` e, quando informado, rejeita entregas
+  fora da janela. Deduplique por `id` para idempotência.
+
+### Compatibilidade
+
+- Aditivo e retrocompatível.
+
 ## [0.3.0] - 2026-07-01
 
 ### Adicionado
