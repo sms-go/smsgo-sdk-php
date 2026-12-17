@@ -232,7 +232,7 @@ final class Client
 
     /* --- Conta -------------------------------------------------------------- */
 
-    /** Saldo monetário (R$) + dados básicos da conta. */
+    /** Saldo em créditos (1 crédito = 1 segmento de SMS) + dados básicos da conta. */
     public function getBalance(): Balance
     {
         $res = $this->request('GET', '/v1/account/balance');
@@ -253,11 +253,11 @@ final class Client
      * obrigatório `cardId` + `planQuantity`.
      *
      * @param bool|null $enabled Liga/desliga a recarga automática.
-     * @param float|int|null $threshold Recarrega quando o saldo for ≤ este valor (R$).
+     * @param float|int|null $threshold Recarrega quando o saldo for ≤ este valor (em créditos).
      * @param int|null $planQuantity Créditos comprados a cada recarga.
      * @param string|null $cardId UUID do cartão salvo.
      * @param bool|null $alertEnabled Liga/desliga o alerta de saldo.
-     * @param float|int|null $alertThreshold Envia e-mail quando o saldo for ≤ este valor (R$).
+     * @param float|int|null $alertThreshold Envia e-mail quando o saldo for ≤ este valor (em créditos).
      */
     public function setAutoRecharge(
         ?bool $enabled = null,

@@ -24,7 +24,7 @@ $client = new Client($apiKey);
 
 try {
     $balance = $client->getBalance();
-    printf("Saldo: %.2f %s (%s)\n", $balance->balance, $balance->currency, $balance->company['name']);
+    printf("Saldo: %g %s (%s)\n", $balance->balance, $balance->currency, $balance->company['name']);
 
     echo "Tipos de SMS:\n";
     foreach ($client->getSmsTypes() as $type) {
