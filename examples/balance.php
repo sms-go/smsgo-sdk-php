@@ -29,7 +29,8 @@ try {
     echo "Tipos de SMS:\n";
     foreach ($client->getSmsTypes() as $type) {
         $price = $type->sale ?? $type->price;
-        printf("  #%d %s — R$ %.2f\n", $type->id, $type->name, $price);
+        // Referência legada em BRL; a cobrança é 1 crédito por segmento.
+        printf("  #%d %s — referência R$ %.4f\n", $type->id, $type->name, $price);
     }
 } catch (SMSGoError $e) {
     fwrite(STDERR, sprintf("Erro %d/%s: %s\n", $e->status, $e->code, $e->getMessage()));

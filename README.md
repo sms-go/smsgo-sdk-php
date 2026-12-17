@@ -105,7 +105,7 @@ $sandbox->resolveMode(); // "test"  (ou $sandbox->mode() após a 1ª chamada)
 $balance = $client->getBalance();  // Balance { balance, currency, company }
 echo $balance->balance;            // 1500 (créditos; currency = 'credits', 1 crédito = 1 segmento de SMS)
 
-$types = $client->getSmsTypes();   // list<SmsTypeItem> { id, name, price, sale } — id vai em smsTypeId
+$types = $client->getSmsTypes();   // list<SmsTypeItem> { id, name, price, sale } — id vai em smsTypeId; price é referência legada em BRL
 ```
 
 ## Comprar créditos (off-session)
@@ -113,7 +113,7 @@ $types = $client->getSmsTypes();   // list<SmsTypeItem> { id, name, price, sale 
 Cobra um **cartão salvo** sem abrir o painel (o cartão é cadastrado no painel via Stripe; a API só cobra um já salvo).
 
 ```php
-$plans = $client->billing->plans(); // list<Plan> — pacotes por faixa
+$plans = $client->billing->plans(); // list<Plan> — pacotes por faixa; preços na moeda da conta (BRL ou USD; veja `currency`)
 $cards = $client->billing->cards(); // list<Card> — 4 últimos dígitos
 
 $receipt = $client->billing->purchase(quantity: 5000 /*, planId:, cardId:, coupon: */);

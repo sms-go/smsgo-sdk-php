@@ -10,8 +10,11 @@ namespace Orynlabs\SMSGo\Model;
 final class Plan
 {
     /**
-     * @param float $unit Preço unitário efetivo (R$).
-     * @param float $total Total do pacote (R$).
+     * @param float $price Preço por crédito, na moeda da conta (BRL ou USD; veja `currency`).
+     * @param float $sale Preço promocional por crédito, na moeda da conta (BRL ou USD; veja `currency`); 0 = sem promoção.
+     * @param float $unit Preço unitário efetivo, na moeda da conta (BRL ou USD; veja `currency`).
+     * @param float $total Total do pacote, na moeda da conta (BRL ou USD; veja `currency`).
+     * @param string|null $currency Moeda dos valores do pacote (ISO 4217 minúsculo: `brl` ou `usd`).
      */
     public function __construct(
         public readonly string $id,
@@ -21,6 +24,7 @@ final class Plan
         public readonly float $unit,
         public readonly float $total,
         public readonly bool $popular,
+        public readonly ?string $currency = null,
     ) {
     }
 
@@ -37,6 +41,7 @@ final class Plan
             unit: (float) ($data['unit'] ?? 0),
             total: (float) ($data['total'] ?? 0),
             popular: (bool) ($data['popular'] ?? false),
+            currency: isset($data['currency']) ? (string) $data['currency'] : null,
         );
     }
 }

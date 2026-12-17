@@ -11,8 +11,9 @@ final class SmsTypeItem
 {
     /**
      * @param int $id Valor a enviar em `smsTypeId`/`sms_type_id`.
-     * @param float $price Preço unitário (R$).
-     * @param float|null $sale Preço promocional (R$), se houver.
+     * @param float $price Legado: referência fixa em reais (BRL), igual em todas as contas.
+     *                     Não é o valor cobrado: cada segmento consome 1 crédito, qualquer que seja o tipo.
+     * @param float|null $sale Legado: preço promocional de referência em reais (BRL), se houver.
      */
     public function __construct(
         public readonly int $id,
