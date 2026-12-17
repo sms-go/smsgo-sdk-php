@@ -56,7 +56,7 @@ try {
             alertEnabled: true,
             alertThreshold: 1000,
         );
-        printf("Recarga automática: %s (limiar %g créditos)\n", $cfg->enabled ? 'ligada' : 'desligada', $cfg->threshold);
+        printf("Recarga automática: %s (limiar %s créditos)\n", $cfg->enabled ? 'ligada' : 'desligada', number_format($cfg->threshold, 0, ',', '.'));
     }
 } catch (SMSGoError $e) {
     fwrite(STDERR, sprintf("Erro %d/%s: %s\n", $e->status, $e->code, $e->getMessage()));
