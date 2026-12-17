@@ -28,7 +28,8 @@ $client = new Client($apiKey);
 try {
     // Pacotes por faixa + cartões salvos (4 últimos dígitos).
     foreach ($client->billing->plans() as $plan) {
-        printf("Pacote %s: %d créditos por R$ %.2f%s\n", $plan->id, $plan->quantity, $plan->total, $plan->popular ? ' (popular)' : '');
+        // Valores na moeda da conta (BRL ou USD).
+        printf("Pacote %s: %d créditos por %s %.2f%s\n", $plan->id, $plan->quantity, strtoupper($plan->currency ?? 'brl'), $plan->total, $plan->popular ? ' (popular)' : '');
     }
 
     $cards = $client->billing->cards();
@@ -39,9 +40,10 @@ try {
     // Compra 5000 créditos no cartão padrão.
     $receipt = $client->billing->purchase(quantity: 5000);
     printf(
-        "Compra: status=%s fatura=%s total=R$ %.2f (%d créditos)\n",
+        "Compra: status=%s fatura=%s total=%s %.2f (%d créditos)\n",
         $receipt->status,
         $receipt->invoiceUuid,
+        strtoupper($receipt->currency ?? 'brl'),
         $receipt->total,
         $receipt->quantity,
     );

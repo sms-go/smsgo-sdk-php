@@ -423,6 +423,7 @@ final class ClientTest extends TestCase
             'total' => 500.0,
             'quantity' => 5000,
             'paymentIntentId' => 'pi_123',
+            'currency' => 'usd',
         ]);
 
         $client = $this->client($transport);
@@ -435,6 +436,7 @@ final class ClientTest extends TestCase
         $this->assertSame('succeeded', $receipt->status);
         $this->assertSame('inv-1', $receipt->invoiceUuid);
         $this->assertSame(500.0, $receipt->total);
+        $this->assertSame('usd', $receipt->currency);
     }
 
     public function testBillingPlansUnwrapsData(): void
@@ -443,7 +445,7 @@ final class ClientTest extends TestCase
         $transport->pushJson(200, ['token' => 't', 'mode' => 'live']);
         $transport->pushJson(200, [
             'data' => [
-                ['id' => 'p1', 'quantity' => 5000, 'price' => 500, 'sale' => 450, 'unit' => 0.09, 'total' => 450, 'popular' => true],
+                ['id' => 'p1', 'quantity' => 5000, 'price' => 500, 'sale' => 450, 'unit' => 0.09, 'total' => 450, 'popular' => true, 'currency' => 'brl'],
             ],
         ]);
 
@@ -453,6 +455,7 @@ final class ClientTest extends TestCase
         $this->assertCount(1, $plans);
         $this->assertSame('p1', $plans[0]->id);
         $this->assertTrue($plans[0]->popular);
+        $this->assertSame('brl', $plans[0]->currency);
     }
 
     public function testGetBalanceParsesCompany(): void
